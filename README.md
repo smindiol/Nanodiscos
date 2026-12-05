@@ -49,7 +49,7 @@ Datos/                             Kaggle downloads (ignored by git)
 
 ### Kaggle: `sgarizado/datasets-unidos`
 
-The notebook's first cell downloads into `Datos/` only the files that are missing there, always from the latest version of the dataset. This requires Kaggle credentials; see `AGENTS.md`.
+The notebook's first cell downloads into `Datos/` only the files that are missing there, from version 3 of the dataset (`KAGGLE_VERSION` in that cell). This requires Kaggle credentials; see `AGENTS.md`.
 
 `nanodisk_cooling_paths_hex0.npz` holds whole cooling paths at $H_{ex} = 0$, one per configuration:
 

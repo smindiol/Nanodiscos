@@ -56,7 +56,7 @@ jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=nano
   --ExecutePreprocessor.timeout=-1 --output /tmp/ejecutado.ipynb Visualizar_hex_kdm.ipynb
 ```
 
-- **Cell 0 (setup).** It builds the paths relative to the clone (`BASE`, `DATOS_FINALES`, `DATOS`, `FIGURAS`) and checks the files in `datos_finales/`. It downloads from Kaggle **only** the files in `ARCHIVOS_KAGGLE` that are missing from `Datos/`, one file at a time with `kagglehub.dataset_download(..., path=name)`. Files already present are reused.
+- **Cell 0 (setup).** It builds the paths relative to the clone (`BASE`, `DATOS_FINALES`, `DATOS`, `FIGURAS`) and checks the files in `datos_finales/`. It downloads from Kaggle **only** the files in `ARCHIVOS_KAGGLE` that are missing from `Datos/`, one file at a time, from the dataset version set in `KAGGLE_VERSION` (3). When a new dataset version is published, update that number. Files already present are reused.
 - **Last cell.** It needs `Datos/nanodisk_cooling_paths_hex0.npz`, with the keys `Kan1, Hex, kDM` (n,), `T` (201,) and `sz` (n, 201, 6525). If Kaggle returns 404 for that file, the dataset version that holds it is not published yet. That is a data problem, not a code problem.
 - Execute into an output copy, as above, so the outputs do not bloat the versioned notebook. Commit the notebook only when its code changes.
 
