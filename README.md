@@ -87,3 +87,15 @@ jupyter notebook Scripts/Visualizar_hex_kdm.ipynb   # run all cells
 ```
 
 Every path in the notebook is relative to the repository, and every figure is written to `figuras_finales/`.
+
+## Reproducing the final texture comparison
+
+[Estados_finales_45.ipynb](Scripts/Estados_finales_45.ipynb) reproduces the exploratory pilot with 45 conditions and 50 independent cooling runs per condition. It downloads the specific SQLite file from `sgarizado/datasets-unidos`, version 4, if a verified local copy is absent. Access to that dataset is required for the download. The notebook checks the database hash, regenerates the atlas, and verifies assignments and group counts against the audited pilot.
+
+```bash
+jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --output /tmp/Estados_finales_45_ejecutado.ipynb Scripts/Estados_finales_45.ipynb
+```
+
+The atlas is written to `resultados_piloto_45/clasificacion/informe.html`. The final cell runs `Scripts/generar_seccion_poblaciones.py`, which checks the [main campaign's archived branch statistics](https://doi.org/10.5281/zenodo.25098904), reproduces the H07 Gaussian mixture and the occupancy intervals, and writes `resultados_piloto_45/estadisticas_seccion.json`. The comparison figure is saved as SVG and PNG in `figuras_finales/`. The original branch figure is recovered from the Zenodo deposit as a reference.
+
+With `pdflatex` available, the same script compiles `Scripts/seccion_poblaciones.tex` to `resultados_piloto_45/seccion_poblaciones_finales_revision.pdf`. The comparison uses the pilot with 5,425 spins and 30,000 sweeps per temperature and the separate manuscript campaign with 6,525 spins and 3,380 sweeps per temperature. The figure reports both ensembles independently.

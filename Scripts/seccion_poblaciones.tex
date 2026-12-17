@@ -1,0 +1,121 @@
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\begin{document}
+\section*{Final texture populations and magnetization branches}
+\textit{Proposed Results subsection}
+
+At $K_{\mathrm{DM}}=0.45$\,meV, $H_{\mathrm{ex}}=0.10$\,meV and
+$K_{\mathrm{An1}}=0.05$\,meV, the main campaign identified two branches of
+final magnetization among 100 cooling runs (Ashman separation $D>4$ and
+a minority branch of at least 5\%) \cite{main}. A separate pilot \cite{pilot} at
+the same nominal couplings resolved three final texture families. Comparing
+the two campaigns illustrates how a scalar description of the endpoint can
+hide structure in the spin configurations.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Simulation setting & Main campaign & Texture pilot \\
+\midrule
+Input disk radius (lattice units) & 20.3 & 18.5 \\
+Number of spins & 6,525 & 5,425 \\
+Monte Carlo sweeps per temperature & 3,380 & 30,000 \\
+Independent runs per condition & 100 & 50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both campaigns used five layers and cooled from 20.0 to 0.1\,K in
+0.1\,K steps. The main campaign used 1,690 sweeps for thermalization and 1,690
+for averaging at each temperature. The pilot classification uses the final
+spin configuration from each trajectory. The changes in radius and sweep
+budget occur together, so the campaigns cannot isolate the effect of either.
+
+\paragraph{Texture assignment and uncertainty.}
+Pilot replicas were grouped by signed domains, junctions and uniform
+polarity from $S_z$ on five layers and three contour levels
+($-0.15$, 0 and $+0.15$). Agreement was checked against the minimum RMS
+vector distance over 144 in-plane rotations and a shifted radial sampling
+grid. We report family counts and assess sensitivity using complete-linkage
+RMS cutoffs of 0.20, 0.30 and 0.40, counting groups with at least three
+replicas. Each occupancy interval is a marginal
+95\% Wilson score interval under independent runs, conditional on the
+reported labels. The intervals describe sampling variability and do not
+include assignment uncertainty.
+
+\begin{center}
+\includegraphics[width=\linewidth]{populations.pdf}
+\captionof{figure}{Final-state descriptions at $K_{\mathrm{DM}}=0.45$\,meV and
+$H_{\mathrm{ex}}=0.10$\,meV. Left: main-campaign branches of magnetization magnitude.
+Right: central-layer $S_z$ of pilot family medoids grouped by the number of
+negative-$S_z$ cores. The panels represent separate ensembles.}
+\end{center}
+
+\newpage
+\paragraph{Branch and texture comparisons.}
+The high- and low-magnetization branches in the main campaign contained
+23 and 77 runs, with mean $|M|$ of 0.6758 and 0.6366 and mean interior
+topological charge $Q$ of $-1.987$ and $-3.037$, respectively. The high branch
+occupied 23\% of the runs (95\% interval: 15.8--32.2\%).
+The pilot signatures with two, three and one negative-$S_z$ cores occurred
+in 40, 7 and 3 of 50 replicas, respectively, with mean signed $M_z$ of
+0.67626, 0.63899 and 0.71601. Their occupancies were 80\%
+(67.0--88.8\%), 14\% (7.0--26.2\%) and 6\% (2.1--16.2\%).
+All 50 replicas retained an assignment, and the number of RMS groups with at least three
+replicas was three at every cutoff.
+
+A Gaussian mixture fitted by expectation--maximization to the pilot's
+final energy and signed $M_z$ selected two components by the integrated
+completed likelihood criterion, with a minimum of five replicas assigned per
+component. One contained all 40 two-core replicas.
+The other contained the remaining ten replicas, combining the one- and
+three-core signatures. This example shows that two components in the
+space of scalar observables can contain three distinguishable families
+in the spin configurations under the selected mixture model and size rule. In the main campaign, the branch means
+$Q\simeq-2$ and $Q\simeq-3$ suggest candidates for morphological
+comparison. A core count is a geometric descriptor, whereas $Q$ is
+computed from the spin field. Likewise, signed $M_z$ in the pilot and
+$|M|$ in the main campaign are distinct observables, so neither the
+branch identities nor their occupancies transfer directly between campaigns.
+
+\paragraph{Field dependence within the pilot.}
+At fixed $K_{\mathrm{DM}}=0.60$\,meV and
+$K_{\mathrm{An1}}=0.05$\,meV, increasing $H_{\mathrm{ex}}$ from 0.10
+to 0.20\,meV increased the three-core occupancy from 8/50 to 19/50, while
+the four-core occupancy fell from 42/50 to 31/50. The difference was
+22 percentage points (95\% Newcombe interval based on Wilson scores:
+4.6--37.8 percentage points, conditional on the labels).
+Both conditions retained all 50 replicas. At each RMS cutoff, each
+condition had two groups of at least three replicas. H08 also had a
+smaller group at the 0.20 cutoff. The two-sided Fisher exact test gives $p=0.02328$.
+This contrast was selected after examining the pilot and the nominal
+interval and $p$ value are unadjusted for that selection or for
+multiplicity. Three-core medoids can differ in elongation, so the comparison
+tracks a core-count signature across fields.
+
+\paragraph{Scope of the addition.}
+The proposed subsection complements the existing single-run texture panels
+and the descriptive magnetization branches with occupancies, representative
+spin configurations and a comparison with scalar mixture labels. The
+frequencies describe final configurations reached under the stated
+cooling protocols. The pilot provides no observations around susceptibility
+maxima and therefore does not enter their topological classification.
+A within-campaign comparison of each run's texture, $|M|$ and $Q$ requires
+site-resolved final spin fields. The inspected main-campaign archive
+files for one shared condition contain per-run aggregate observables
+rather than those fields.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{main} Main-campaign protocol, data, and branch statistics.
+\href{https://doi.org/10.5281/zenodo.25098904}{Zenodo 25098904}.
+\bibitem{pilot} Texture-pilot classification and reproduction code.
+\href{https://github.com/smindiol/Nanodiscos/blob/main/Scripts/Estados_finales_45.ipynb}{Nanodiscos: final states in 45 conditions}.
+Pilot SQLite: \href{https://www.kaggle.com/datasets/sgarizado/datasets-unidos/versions/4}{Datasets Unidos, version 4}.
+\end{thebibliography}
+\end{document}
